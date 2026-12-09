@@ -1,3 +1,10 @@
+green = '\033[1;32m'
+red = '\033[1;31m'
+print(f'{green}')
+
+def invalido():
+    print(f'{red}Valor inválido!{green}')
+
 def menu():
     while True:
         print('[1] - Mensagem')
@@ -10,7 +17,7 @@ def menu():
             return opcao
             
         except ValueError:
-            print('Valor inválido!')
+            invalido()
             print()
 
 def menu_msg():
@@ -25,5 +32,5 @@ def menu_msg():
         return opcao
     
     except ValueError:
-        print('Valor inválido!')
+        invalido()
         print()

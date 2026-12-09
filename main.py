@@ -1,4 +1,4 @@
-from functions import menu, menu_msg
+from functions import menu, menu_msg, invalido
 
 opcao = menu()
 
@@ -15,4 +15,4 @@ elif opcao ==4:
     print('Em produção')
 
 else:
-    print('Em produção')
+    invalido()
