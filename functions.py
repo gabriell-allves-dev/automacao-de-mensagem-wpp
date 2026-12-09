@@ -34,3 +34,20 @@ def menu_msg():
     except ValueError:
         invalido()
         print()
+
+def criado_msg():
+    from pathlib import Path
+
+    msg = input('Mensagem a ser enviada: ')
+
+    arquivo = Path(__file__).parent / 'mensagem.txt'
+
+    with open(arquivo, 'w', encoding='utf-8') as arq:
+        arq.write(msg)
+
+def visualizar_msg():
+    from pathlib import Path
+    arquivo = Path(__file__).parent / 'mensagem.txt'
+    with open(arquivo, 'r', encoding='utf-8') as arq:
+        conteudo = arq.read()
+        print(conteudo)
