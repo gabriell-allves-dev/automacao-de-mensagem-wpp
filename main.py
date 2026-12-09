@@ -1,28 +1,18 @@
-while True:
-    print('[1] - Mensagem')
-    print('[2] - Contatos')
-    print('[3] - Executar')
-    print('[4] - Sair')
-    
-    try:
-        opcao = int(input('Alternativa: '))
-        break
+from functions import menu
 
-    except ValueError:
-        print('Valor inválido!')
-        print()
+opcao = menu()
 
 if opcao == 1:
-    pass
+    print('Em produção')
 
 elif opcao ==2:
-    pass
+    print('Em produção')
 
 elif opcao ==3:
-    pass
+    print('Em produção')
 
 elif opcao ==4:
-    pass
+    print('Em produção')
 
 else:
-    pass
+    print('Em produção')
