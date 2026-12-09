@@ -1,9 +1,9 @@
-from functions import menu
+from functions import menu, menu_msg
 
 opcao = menu()
 
 if opcao == 1:
-    print('Em produção')
+    opcao = menu_msg()
 
 elif opcao ==2:
     print('Em produção')
