@@ -3,6 +3,9 @@ red = '\033[1;31m'
 print(f'{green}')
 import time
 
+def caixa():
+    print('*' * 30)
+
 def invalido():
     print(f'{red}Valor inválido!{green}')
 
