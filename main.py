@@ -17,9 +17,6 @@ while True:
                 remover_msg()
 
             elif opcao == 4:
-                pass
-
-            elif opcao == 5:
                 print()
 
                 caixa()

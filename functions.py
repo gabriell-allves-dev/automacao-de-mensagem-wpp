@@ -19,8 +19,7 @@ def menu():
         caixa()
         print('[1] - Mensagem')
         print('[2] - Contatos')
-        print('[3] - Executar')
-        print('[4] - Sair')
+        print('[3] - Sair')
         caixa()
         print()
 
