@@ -1,4 +1,5 @@
-from functions import menu, menu_msg, invalido, criado_msg, visualizar_msg, remover_msg
+from functions import menu, menu_msg, invalido, criado_msg, visualizar_msg, remover_msg, caixa
+import time
 while True:
     opcao = menu()
 
@@ -16,6 +17,16 @@ while True:
                 remover_msg()
 
             elif opcao == 4:
+                pass
+
+            elif opcao == 5:
+                print()
+
+                caixa()
+                print('Voltando para o menu inicial...')
+                caixa()
+                print()
+                time.sleep(1.5)
                 break
 
     elif opcao ==2:
@@ -28,4 +39,8 @@ while True:
         print('Em produção')
 
     else:
+        print()
+        caixa()
         invalido()
+        caixa()
+        print()

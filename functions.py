@@ -10,51 +10,90 @@ def invalido():
     print(f'{red}Valor inválido!{green}')
 
 def menu():
+    print('=' * 30 )
+    print('MENU INICIAL')
+    print('=' * 30 )
+    print()
+
     while True:
+        caixa()
         print('[1] - Mensagem')
         print('[2] - Contatos')
         print('[3] - Executar')
         print('[4] - Sair')
-        
+        caixa()
+        print()
+
         try:
+            caixa()
             opcao = int(input('Alternativa: '))
+            caixa()
             return opcao
             
         except ValueError:
+            caixa()
+            print()
+            caixa()
             invalido()
+            caixa()
             print()
 
 def menu_msg():
-
+    print()
+    print('=' * 30 )
+    print('MENU MENSAGEM')
+    print('=' * 30 )
+    print()
+    
+    caixa()
     print('[1] - Adicionar mensagem')
     print('[2] - Visualizar mensagem')
     print('[3] - Apagar mensagem cadastrada')
     print('[4] - Executar')
-    print('[3] - Voltar')
+    print('[5] - Voltar')
+    caixa()
+    print()
 
     try:
+        caixa()
         opcao = int(input('Alternativa: '))
+        caixa()
         return opcao
     
     except ValueError:
-        invalido()
+        caixa()
         print()
+        caixa()
+        invalido()
+        caixa()
 
 def criado_msg():
     from pathlib import Path
 
+    print()
+    caixa()
     msg = input('Mensagem a ser enviada: ')
+    caixa()
 
     arquivo = Path(__file__).parent / 'mensagem.txt'
 
     with open(arquivo, 'w', encoding='utf-8') as arq:
         arq.write(msg)
 
-    print('Cadastrando mensagem...\n')
+    print()
+    caixa()
+    print('Cadastrando mensagem...')
+    caixa()
+    print()
     time.sleep(1.5)
-    print('MENSAGEM CADASTRADA!\n')
+    caixa()
+    print('MENSAGEM CADASTRADA!')
+    caixa()
+    print()
     time.sleep(0.5)
+    caixa()
     print('Voltando para o menu...')
+    caixa()
     time.sleep(1)
 
 def visualizar_msg():
@@ -62,19 +101,42 @@ def visualizar_msg():
 
     arquivo = Path(__file__).parent / 'mensagem.txt'
 
-    print('Procurando mensagem cadastrada...\n')
+    print()
+    caixa()
+    print('Procurando mensagem cadastrada...')
+    caixa()
+
+    time.sleep(2)
 
     if not arquivo.exists():
-        print('Nenhuma mensagem cadastrada...')
+        print()
+        caixa()
+        print(f'{red}ARQUIVO NÃO EXISTE!{green}')
+        caixa()
+        time.sleep(1.5)
 
     with open(arquivo, 'r', encoding='utf-8') as arq:
         conteudo = arq.read()
 
     if conteudo.strip():
+        print()
+        caixa()
         print(f'Mensagem cadastrada: {conteudo}')
+        caixa()
+        time.sleep(3)
+
+        print()
+        caixa()
+        print('Voltando para o menu...')
+        caixa()
+        time.sleep(1.5)
+
 
     else:
-        print('Nenhuma mensagem cadastrada...')
+        print()
+        caixa()
+        print(f'{red}NENHUMA MENSAGEM CADASTRADA!{green}')
+        caixa()
 
 def remover_msg():
     from pathlib import Path
@@ -84,16 +146,36 @@ def remover_msg():
     with open(arquivo, 'r', encoding='utf-8') as arq:
         conteudo = arq.read()
 
+    print()
+    time.sleep(1)
+    caixa()
+    print('Procurando mensagem...')
+    caixa()
+    time.sleep(1.5)
+
     if conteudo.strip():
         arquivo.write_text('', encoding='utf-8')
-        print('Mensagem removida!')
 
+        print()
+        caixa()
         print('Removendo mensagem...')
+        caixa()
+        print()
+
         time.sleep(1.5)
+        caixa()
         print(f'{red}MENSAGEM CADASTRADA REMOVIDA!{green}')
+        caixa()
+        print()
         time.sleep(1)
+        caixa()
         print('Voltando para o menu...')
+        caixa()
         time.sleep(0.5)
 
     else:
-        print(f'{red}Nenhuma mensagem cadastrada...{green}')
+        print()
+        caixa()
+        print(f'{red}NENHUMA MENSAGEM CADASTRADA!{green}')
+        caixa()
+        print()
