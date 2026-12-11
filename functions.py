@@ -206,3 +206,85 @@ def menu_ctt():
         caixa()
         invalido()
         caixa()
+
+def add_ctt():
+    from pathlib import Path
+
+    contatos = []
+    print()
+    caixa()
+    contato = input('Contato: ')
+    caixa()
+    print()
+    time.sleep(1)
+
+    contatos.append(contato)
+
+    arquivo = Path(__file__).parent / 'contatos.txt'
+
+    with open(arquivo, 'w', encoding='utf-8') as arq:
+        arq.write(contato)
+
+    caixa()
+    print(f'Contato: {contato}\n')
+    time.sleep(1)
+    print('CADASTRADO COM SUCESSO!')
+    caixa()
+    time.sleep(0.5)
+    print()
+
+    while True:
+        caixa()
+        print('[1] - Adicionar mais contatos')
+        print('[2] - Voltar')
+        caixa()
+        print()
+        
+        try:
+            caixa()
+            opcao = int(input('Alternativa: '))
+            caixa()
+
+        except ValueError:
+            print()
+            caixa()
+            invalido()
+            caixa()
+            print()
+
+        if opcao == 1:
+            print()
+            caixa()
+            contato = input('Contato: ')
+            caixa()
+            print()
+
+            contatos.append(contato)
+            time.sleep(1)
+            
+            caixa()
+            print(f'Contato: {contato}\n')
+            time.sleep(1)
+            print('CADASTRADO COM SUCESSO!')
+            caixa()
+            time.sleep(0.5)
+            print()
+
+            with open(arquivo, 'a', encoding='utf-8') as arq:
+                arq.write('\n' + contato)
+
+        elif opcao == 2:
+            print()
+
+            caixa()
+            for contato in contatos:
+                print(f'{contato} cadastrado com sucesso!\n')
+            caixa()
+            
+            print()
+            caixa()
+            print('Voltando para o menu...')
+            caixa()
+            time.sleep(2)
+            break
+

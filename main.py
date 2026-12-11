@@ -1,4 +1,4 @@
-from functions import menu, menu_msg, invalido, criado_msg, visualizar_msg, remover_msg, caixa, menu_ctt
+from functions import menu, menu_msg, invalido, criado_msg, visualizar_msg, remover_msg, caixa, menu_ctt, add_ctt
 import time
 while True:
     opcao = menu()
@@ -31,7 +31,7 @@ while True:
             opcao = menu_ctt()
 
             if opcao == 1:
-                pass
+                add_ctt()
 
             elif opcao == 2:
                 pass
