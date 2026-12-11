@@ -178,3 +178,31 @@ def remover_msg():
         print(f'{red}NENHUMA MENSAGEM CADASTRADA!{green}')
         caixa()
         print()
+
+def menu_ctt():
+    print()
+    print('=' * 30 )
+    print('MENU CONTATOS')
+    print('=' * 30 )
+    print()
+    
+
+    print()
+    caixa()
+    print('[1] - Adicionar contatos')
+    print('[2] - Visualizar contatos')
+    print('[3] - Remover contatos')
+    print('[4] - Voltar ao menu inicial')
+    caixa()
+    print()
+
+    try:
+        caixa()
+        opcao = int(input('Alternativa: '))
+        return opcao
+
+    except ValueError:
+        print()
+        caixa()
+        invalido()
+        caixa()
