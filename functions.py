@@ -66,7 +66,7 @@ def menu_msg():
         invalido()
         caixa()
 
-def criado_msg():
+def add_msg():
     from pathlib import Path
 
     print()
@@ -95,7 +95,7 @@ def criado_msg():
     caixa()
     time.sleep(1)
 
-def visualizar_msg():
+def see_msg():
     from pathlib import Path
 
     arquivo = Path(__file__).parent / 'mensagem.txt'
@@ -288,3 +288,24 @@ def add_ctt():
             time.sleep(2)
             break
 
+def see_ctt():
+    from pathlib import Path
+
+    arquivo = Path(__file__).parent / 'contatos.txt'
+
+    with open(arquivo, 'r', encoding='utf-8') as arq:
+        conteudo = arq.read()
+
+    print()
+    caixa()
+    print(f'Contatos cadastrados:\n{conteudo}')
+    caixa()
+    print()
+    time.sleep(3)
+
+    print()
+    caixa()
+    print('Voltando para o menu inicial...')
+    caixa()
+    print()
+    time.sleep(2.5)
