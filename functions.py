@@ -19,7 +19,8 @@ def menu():
         caixa()
         print('[1] - Mensagem')
         print('[2] - Contatos')
-        print('[3] - Sair')
+        print('[3] - Executar')
+        print('[4] - Sair')
         caixa()
         print()
 
@@ -464,4 +465,32 @@ def menu_del_ctt():
         invalido()
         caixa()
 
-    
+def menu_wpp():
+    print()
+    caixa()
+    print('[1] - WhatsApp Web')
+    time.sleep(0.3)
+    print('[2] - WhatsApp app')
+    caixa()
+    time.sleep(1)
+
+    print()
+
+    try:
+        opcao = int(input('Alternativa: '))
+
+        if opcao in (1,2):
+            return opcao
+
+        else:
+            print()
+            caixa()
+            invalido()
+            caixa()
+
+    except ValueError:
+        print()
+        caixa()
+        invalido()
+        caixa()
+        print()

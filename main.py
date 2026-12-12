@@ -56,10 +56,10 @@ while True:
                 break
 
     elif opcao ==3:
-        print('Em produção')
+        menu_wpp()
 
     elif opcao ==4:
-        print('Em produção')
+        break
 
     else:
         print()
