@@ -137,7 +137,7 @@ def see_msg():
         print(f'{red}NENHUMA MENSAGEM CADASTRADA!{green}')
         caixa()
 
-def remover_msg():
+def del_msg():
     from pathlib import Path
 
     arquivo = Path(__file__).parent / 'mensagem.txt'
@@ -309,3 +309,68 @@ def see_ctt():
     caixa()
     print()
     time.sleep(2.5)
+
+def del_ctt():
+    from pathlib import Path
+    
+    arquivo = Path(__file__).parent / 'contatos.txt'
+
+    with open(arquivo, 'r', encoding='utf-8') as arq:
+        conteudo = arq.read()
+
+    contatos = conteudo.splitlines()
+    print()
+
+    caixa()
+    print(f'[ Contatos cadastrados ]')
+    for nome in contatos:
+        print(f'{nome}')
+        time.sleep(0.5)
+    caixa()
+    print()
+
+    removidos = []
+
+    while True:
+        caixa()
+        nome = input('Nome do contato que deseja remover: ')
+        caixa()
+        print()
+        time.sleep(1.5)
+
+        if nome in contatos:
+            removidos.append(nome)
+            contatos.remove(nome)
+            caixa()
+            print(f'{nome} foi removido')
+            caixa()
+
+        else:
+            caixa()
+            print('Contato não cadastrado!')
+            caixa()
+
+        print()
+        caixa()
+        resposta = input('Deseja remover mais nomes?\n[Y/N]: ')
+        caixa()
+        print()
+
+        if resposta.upper() == 'Y':
+            pass
+
+        elif resposta.upper() == 'N':
+            caixa()
+            print(f'Contatos removidos:')
+
+            for nome in removidos:
+                print(f'{nome}')
+                time.sleep(0.5)
+            caixa()
+            time.sleep(0.5)
+            print()
+            caixa()
+            print('Voltando para o menu pricipal...')
+            caixa()
+            time.sleep(1.5)
+            break

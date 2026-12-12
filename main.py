@@ -14,7 +14,7 @@ while True:
                 see_msg()
 
             elif opcao == 3:
-                remover_msg()
+                del_msg
 
             elif opcao == 4:
                 print()
@@ -37,7 +37,7 @@ while True:
                 see_ctt()
 
             elif opcao == 3:
-                pass
+                del_ctt()
 
             elif opcao == 4:
                 print()
