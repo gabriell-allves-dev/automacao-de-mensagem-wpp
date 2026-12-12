@@ -37,7 +37,13 @@ while True:
                 see_ctt()
 
             elif opcao == 3:
-                del_ctt()
+                opcao = menu_del_ctt()
+
+                if opcao == 1:
+                    del_ctt()
+
+                elif opcao == 2:
+                    del_all_ctt()
 
             elif opcao == 4:
                 print()

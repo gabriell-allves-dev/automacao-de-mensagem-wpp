@@ -210,7 +210,17 @@ def menu_ctt():
 def add_ctt():
     from pathlib import Path
 
-    contatos = []
+    arquivo = Path(__file__).parent / 'contatos.txt'
+    
+    with open(arquivo, 'r', encoding='utf-8') as arq:
+        conteudo = arq.read()
+
+    if not conteudo.strip():
+        contatos = []
+
+    else: 
+        contatos = conteudo.splitlines()
+
     print()
     caixa()
     contato = input('Contato: ')
@@ -219,11 +229,10 @@ def add_ctt():
     time.sleep(1)
 
     contatos.append(contato)
-
-    arquivo = Path(__file__).parent / 'contatos.txt'
+    contatos.sort(key=str.lower)
 
     with open(arquivo, 'w', encoding='utf-8') as arq:
-        arq.write(contato)
+        arq.write('\n'.join(contatos))
 
     caixa()
     print(f'Contato: {contato}\n')
@@ -251,6 +260,7 @@ def add_ctt():
             invalido()
             caixa()
             print()
+            continue
 
         if opcao == 1:
             print()
@@ -260,6 +270,7 @@ def add_ctt():
             print()
 
             contatos.append(contato)
+            contatos.sort(key=str.lower)
             time.sleep(1)
             
             caixa()
@@ -270,8 +281,8 @@ def add_ctt():
             time.sleep(0.5)
             print()
 
-            with open(arquivo, 'a', encoding='utf-8') as arq:
-                arq.write('\n' + contato)
+            with open(arquivo, 'w', encoding='utf-8') as arq:
+                arq.write('\n'.join(contatos))
 
         elif opcao == 2:
             print()
@@ -360,6 +371,9 @@ def del_ctt():
             pass
 
         elif resposta.upper() == 'N':
+            with open(arquivo, 'w', encoding='utf-8') as arq:
+                arq.write('\n'.join(contatos))
+
             caixa()
             print(f'Contatos removidos:')
 
@@ -419,3 +433,35 @@ def del_all_ctt():
     print('Voltando para o menu...')
     caixa()
     time.sleep(1.5)
+
+def menu_del_ctt():
+
+    print()
+    caixa()
+    print('[1] - Remover contatos')
+    print('[2] - Remover todos os contatos')
+    caixa()
+    print()
+    time.sleep(0.5)
+
+    try:
+        caixa()
+        opcao = int(input('Alternativa: '))
+        caixa()
+
+        if opcao in (1,2):
+            return opcao
+
+        else:
+            print()
+            caixa()
+            invalido()
+            caixa()
+    
+    except ValueError:
+        print()
+        caixa()
+        invalido()
+        caixa()
+
+    
