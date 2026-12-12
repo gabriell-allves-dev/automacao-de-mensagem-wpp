@@ -374,3 +374,48 @@ def del_ctt():
             caixa()
             time.sleep(1.5)
             break
+
+def del_all_ctt():
+    from pathlib import Path
+        
+    arquivo = Path(__file__).parent / 'contatos.txt'
+
+    with open(arquivo, 'r', encoding='utf-8') as arq:
+        conteudo = arq.read()
+
+    nomes = conteudo.splitlines()
+    contador = 0.0
+
+    print()
+    caixa()
+    print('[ CONTATOS CADASTRADOS ]\n')
+
+    for nome in nomes:
+        time.sleep(0.5)
+        print(nome)
+        contador += 0.5
+        time.sleep(0.5)
+
+    caixa()
+
+    print()
+    caixa()
+    print('Removendo todos os contatos cadastrados...')
+    caixa()
+    print()
+    time.sleep(contador)
+
+    with open(arquivo, 'w', encoding='utf-8') as arq:
+        pass
+    
+
+    caixa()
+    print(f'{red}TODOS OS CONTATOS FORAM REMOVIDOS!{green}')
+    caixa()
+    print()
+    time.sleep(0.5)
+
+    caixa()
+    print('Voltando para o menu...')
+    caixa()
+    time.sleep(1.5)
