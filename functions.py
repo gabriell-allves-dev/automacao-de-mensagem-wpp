@@ -516,12 +516,13 @@ def open_wpp_app():
 
 def aviso():
     caixa()
-    print(f'{red}É NECESSÁRIO FAZER O LOGIN NO WHATSAPP, ANTES DE EXECUTAR O CÓDIGO!{green}')
+    print(f'{red}É NECESSÁRIO FAZER O LOGIN NO WHATSAPP\nANTES DE EXECUTAR O CÓDIGO!{green}')
     caixa()
     print()
 
     caixa()
-    print(f'{red}O CÓDIGO DARÁ CONTINUIDADE EM...{green}\n')
+    print(f'{red}O CÓDIGO DARÁ CONTINUIDADE EM...{green}')
+    caixa()
 
     for c in range(5,0,-1):
         print(f'{red}{c}...{green}')
