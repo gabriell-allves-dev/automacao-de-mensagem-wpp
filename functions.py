@@ -508,10 +508,11 @@ def open_wpp_app():
             shell=False
         )
 
-        time.sleep(5)
-
     except Exception as erro:
         print(f'Erro ao abrir WhatsApp: {erro}')
+
+    finally:
+        time.sleep(5)
 
 def aviso():
     caixa()
@@ -552,7 +553,9 @@ def executar():
             continue
         
         pyperclip.copy(nome)
+        time.sleep(0.3)
         pyautogui.hotkey('ctrl', 'v')
+        time.sleep(0.3)
         pyautogui.press('enter')
         time.sleep(0.5)
         pyperclip.copy(msg)
