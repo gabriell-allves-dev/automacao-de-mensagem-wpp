@@ -513,3 +513,17 @@ def open_wpp_app():
 
     except Exception as erro:
         print(f'Erro ao abrir WhatsApp: {erro}')
+
+def aviso():
+    caixa()
+    print(f'{red}É NECESSÁRIO FAZER O LOGIN NO WHATSAPP, ANTES DE EXECUTAR O CÓDIGO!{green}')
+    caixa()
+    print()
+
+    caixa()
+    print(f'{red}O CÓDIGO DARÁ CONTINUIDADE EM...{green}\n')
+
+    for c in range(5,0,-1):
+        print(f'{red}{c}...{green}')
+        time.sleep(1)
+        

@@ -1,5 +1,8 @@
 from functions import *
 import time
+
+aviso()
+
 while True:
     opcao = menu()
 
