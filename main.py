@@ -49,15 +49,23 @@ while True:
                 print()
 
                 caixa()
-                print('Voltando para o menu inicial...')
+                print('Voltando para o menu...')
                 caixa()
                 print()
                 time.sleep(1.5)
                 break
 
     elif opcao ==3:
-        menu_wpp()
+        while True:
+            opcao = menu_wpp()
 
+            if opcao == 1:
+                open_wpp_web()
+
+            elif opcao == 2:
+                open_wpp_app()
+
+    
     elif opcao ==4:
         break
 

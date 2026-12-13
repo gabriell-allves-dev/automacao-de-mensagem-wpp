@@ -494,3 +494,22 @@ def menu_wpp():
         invalido()
         caixa()
         print()
+
+def open_wpp_web():
+    import webbrowser
+
+    webbrowser.open('https://web.whatsapp.com')
+
+def open_wpp_app():
+    import subprocess
+
+    try:
+        subprocess.Popen(
+            ['cmd', '/c', 'start', '', 'whatsapp:'],
+            shell=False
+        )
+
+        time.sleep(5)
+
+    except Exception as erro:
+        print(f'Erro ao abrir WhatsApp: {erro}')
