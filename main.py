@@ -64,9 +64,11 @@ while True:
 
             if opcao == 1:
                 open_wpp_web()
+                executar()
 
             elif opcao == 2:
                 open_wpp_app()
+                executar()
 
     
     elif opcao ==4:

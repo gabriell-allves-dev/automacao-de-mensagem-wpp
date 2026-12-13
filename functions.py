@@ -49,8 +49,7 @@ def menu_msg():
     print('[1] - Adicionar mensagem')
     print('[2] - Visualizar mensagem')
     print('[3] - Apagar mensagem cadastrada')
-    print('[4] - Executar')
-    print('[5] - Voltar')
+    print('[4] - Voltar')
     caixa()
     print()
 
@@ -528,3 +527,37 @@ def aviso():
         print(f'{red}{c}...{green}')
         time.sleep(1)
         
+def executar():
+    import pyperclip
+    import pyautogui
+
+    from pathlib import Path
+    
+    arquivo_ctt = Path(__file__).parent / 'contatos.txt'
+    arquivo_msg = Path(__file__).parent / 'mensagem.txt'
+
+    for c in range(1,5):
+        time.sleep(0.5)
+        pyautogui.press('tab')
+
+    with open(arquivo_ctt, 'r',encoding='utf-8') as arq:
+        contatos = arq.read().splitlines()
+
+
+    with open(arquivo_msg, 'r',encoding='utf-8') as arq:
+        msg = arq.read()
+
+    for nome in contatos:
+        if not nome.strip():
+            continue
+        
+        pyperclip.copy(nome)
+        pyautogui.hotkey('ctrl', 'v')
+        pyautogui.press('enter')
+        time.sleep(0.5)
+        pyperclip.copy(msg)
+        time.sleep(0.3)
+        pyautogui.hotkey('ctrl', 'v')
+        time.sleep(0.3)
+        pyautogui.press('enter')
+        time.sleep(1)
