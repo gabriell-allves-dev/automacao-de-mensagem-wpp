@@ -1,4 +1,4 @@
-#  Automação de mensagem via WhatsApp
+# 🐍 Automação de mensagem via WhatsApp
 
 Projeto desenvolvido em Python com o objetivo de automatizar o envio de mensagens pelo WhatsApp para uma lista de contatos cadastrados pelo usuário.
 
