@@ -528,3 +528,38 @@ def aviso():
         print(f'{red}{c}...{green}')
         time.sleep(1)
         
+def executar():
+    import pyperclip
+    import pyautogui
+    from pathlib import Path
+
+    arquivo_ctt = Path(__file__).parent / 'contatos.txt'
+    arquivo_msg = Path(__file__).parent / 'mensagem.txt'
+
+    with open(arquivo_msg, 'r', encoding='utf-8') as arq:
+        msg = arq.read().strip()
+    
+    with open(arquivo_ctt, 'r', encoding='utf-8') as arq:
+        contato = arq.read().splitlines()
+
+    time.sleep(1.5)
+
+    for nome in contato:
+        time.sleep(1)
+        pyautogui.click(256,120)
+        pyautogui.hotkey('ctrl', 'a')
+        time.sleep(0.5)
+        pyautogui.press('backspace')
+        time.sleep(1)
+
+        pyperclip.copy(nome.strip())
+        time.sleep(0.5)
+        pyautogui.hotkey('ctrl', 'v')
+        time.sleep(1)
+        pyautogui.press('enter')
+        time.sleep(1)
+        pyperclip.copy(msg)
+        time.sleep(0.5)
+        pyautogui.hotkey('ctrl', 'v')
+        time.sleep(0.5)
+        pyautogui.press('enter')

@@ -63,11 +63,15 @@ while True:
             opcao = menu_wpp()
 
             if opcao == 1:
-                print('Em desenvolvimento...')
+                open_wpp_web()
+                executar()
+                break
 
 
             elif opcao == 2:
-                print('Em desenvolvimento...')
+                open_wpp_app()
+                executar()
+                break
 
     
     elif opcao ==4:
